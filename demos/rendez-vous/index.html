@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda de salon</title>
+<meta name="description" content="Application de démonstration pour gérer les rendez-vous d'un salon fictif. Agenda de la semaine, ajout et modification, détection des conflits d'horaire, chiffres de la semaine.">
+<link rel="stylesheet" href="../demo.css">
+<style>
+.bar{display:flex;gap:10px;align-items:center;padding:14px 16px;flex-wrap:wrap}.bar h2{font-size:24px;flex:1 1 220px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);background:var(--blue);color:#fff}
+.kpi div{padding:14px 16px;font-size:15px;line-height:1.25}.kpi b{display:block;font-size:32px;line-height:1.1}
+#cal{display:grid;grid-template-columns:56px repeat(6,minmax(0,1fr));border-top:1px solid var(--line)}
+#cal h3{font-size:15px;padding:10px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;text-transform:capitalize}
+#cal h3.now{color:var(--coral)}#cal .corner{border-bottom:1px solid var(--line)}
+.hours{position:relative;height:720px;font-size:14px;color:var(--soft)}.hours span{position:absolute;right:8px;transform:translateY(-50%)}
+.day{position:relative;height:720px;border-left:1px solid var(--line);background:repeating-linear-gradient(#0000 0 71px,var(--line) 71px 72px);cursor:pointer}
+.ev{position:absolute;left:4px;right:4px;min-height:0;padding:4px 8px;border:0;border-left:0;border-radius:6px;color:#fff;text-align:left;font-size:14px;line-height:1.25;overflow:hidden;display:block}
+.ev b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev:hover{filter:brightness(.9)}
+.a{background:#1257a0}.b{background:#8a3f9e}.c{background:#1b7a4b}.d{background:#b8371f}
+.a:hover{background:#1257a0}.b:hover{background:#8a3f9e}.c:hover{background:#1b7a4b}.d:hover{background:#b8371f}
+footer{padding:16px}
+#days{display:none}
+@media(max-width:800px){.kpi{grid-template-columns:1fr 1fr}#days{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px}#days button{flex:1 0 auto;padding:0 12px;text-transform:capitalize}#days .on{background:var(--deep);color:#fff}#cal{grid-template-columns:56px 1fr}#cal .off{display:none}}
+</style></head><body>
+<header class="top"><h1 id="t"></h1><button id="lang" type="button"></button><a id="back" href="../../index.html"></a></header>
+<div class="kpi" id="kpi"></div>
+<div class="bar"><h2 id="week"></h2><button id="prev" type="button">←</button><button id="today" type="button"></button><button id="next" type="button">→</button><button id="add" class="main" type="button"></button></div>
+<div id="days"></div><div id="cal"></div>
+<footer class="note" id="fic"></footer>
+<dialog id="dlg"><form id="form"><h2 id="dt"></h2><label><span id="ln"></span><input id="client" list="clients" maxlength="60" required autocomplete="off"></label><datalist id="clients"></datalist><label><span id="ls"></span><select id="service"></select></label><div class="row"><label><span id="ld"></span><input id="date" type="date" required></label><label><span id="lh"></span><select id="time"></select></label></div><p class="err" id="err" role="alert"></p><div class="row"><button type="button" class="danger" id="del"></button><button type="button" id="cancel"></button><button class="main" id="save"></button></div></form></dialog>
+<div id="toast" role="status"><span></span><button id="undo" type="button"></button></div>
+<script src="app.js"></script></body></html>
