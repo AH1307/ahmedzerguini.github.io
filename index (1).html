@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carte de signalement</title>
+<meta name="description" content="Application de démonstration qui place des signalements de voirie sur la carte d'une ville fictive. On ajoute un problème en touchant la carte, on filtre, on change son statut et on exporte la liste.">
+<link rel="stylesheet" href="../../vendor/leaflet.css"><link rel="stylesheet" href="../demo.css">
+<style>
+body{display:flex;flex-direction:column}
+main{flex:1;min-height:0;display:grid;grid-template-columns:390px minmax(0,1fr)}
+aside{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);background:var(--blue);color:#fff}
+.kpi div{padding:12px 14px;font-size:14px;line-height:1.25}.kpi b{display:block;font-size:30px;line-height:1.1}
+.tools{padding:14px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+#list{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+#list button{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:12px 14px;display:grid;grid-template-columns:14px 1fr auto;gap:2px 10px;align-items:center}
+#list i{width:14px;height:14px;border-radius:50%}
+#list small{grid-column:2/4;font-size:14px;color:var(--soft)}
+#list .sel{background:var(--pale)}
+.st{font-size:14px;font-weight:600}.st.new{color:var(--coral)}.st.wip{color:var(--warn)}.st.done{color:var(--ok)}
+#map{height:100%;background:#a9d0ea;font:inherit}
+.stage{position:relative}
+.hint{position:absolute;z-index:900;top:12px;left:60px;right:12px;pointer-events:none}
+.hint span{background:#fff;border-radius:8px;padding:8px 12px;display:inline-block;font-size:15px;box-shadow:0 2px 8px #0b2d4f33}
+.lbl{background:none;border:0;box-shadow:none;font:600 14px Instrument,sans-serif;color:#33506b;white-space:nowrap}.lbl::before{display:none}
+.lbl.sea{color:#1257a0;font-size:16px}
+.pin{display:block;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:-2px 2px 5px #0b2d4f66}
+.on .pin{width:36px;height:36px;margin:-10px 0 0 -5px}
+.leaflet-popup-content{font:15px/1.4 Instrument,sans-serif;margin:14px}.leaflet-popup-content h3{font-size:17px}.leaflet-popup-content select{margin:8px 0}
+.leaflet-popup-content-wrapper{border-radius:10px}
+.empty{padding:20px 14px;color:var(--soft)}
+@media(max-width:800px){body{height:auto}html{height:auto}main{display:flex;flex-direction:column}.stage{order:-1;height:56vh;min-height:340px}aside{border:0}#list{overflow:visible}.hint{left:56px}}
+</style></head><body>
+<header class="top"><h1 id="t"></h1><button id="lang" type="button"></button><button id="csv" type="button"></button><a id="back" href="../../index.html"></a></header>
+<main><aside><div class="kpi" id="kpi"></div>
+<div class="tools"><input id="q" type="search"><div class="row"><select id="fc"></select><select id="fs"></select></div><p class="note" id="fic"></p></div>
+<ul id="list"></ul></aside>
+<div class="stage"><div class="hint"><span id="hint"></span></div><div id="map"></div></div></main>
+<dialog id="dlg"><form id="form"><h2 id="dt"></h2><label><span id="lt"></span><input id="title" maxlength="70" required></label><label><span id="lc"></span><select id="cat"></select></label><label><span id="ld"></span><textarea id="desc" rows="3" maxlength="300"></textarea></label><div class="row"><button type="button" id="cancel"></button><button class="main" id="save"></button></div></form></dialog>
+<div id="toast" role="status"><span></span><button id="undo" type="button"></button></div>
+<script src="../../vendor/leaflet.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
