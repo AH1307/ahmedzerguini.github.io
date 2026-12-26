@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zerguini-ahmed.up.railway.app/sitemap.xml
